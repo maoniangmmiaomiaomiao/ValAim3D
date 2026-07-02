@@ -1,0 +1,36 @@
+; Godot 4.7 项目配置（文本格式，手写，不经编辑器）
+; 渲染方法：Forward+（桌面默认，最适合独显）
+config_version=5
+
+[application]
+
+config/name="AimTrainer3D"
+run/main_scene="res://scenes/main.tscn"
+run/max_fps=240
+config/features=PackedStringArray("4.7", "Forward Plus")
+; 关闭启动闪屏图（Godot 标志），只留深色底，起动干净利落
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.06, 0.07, 0.09, 1)
+
+[debug]
+
+; 关闭运行日志文件：不往系统 AppData 写任何东西（"删文件夹=彻底卸载"承诺）
+; 注意：.pc 是桌面平台的特例开关，默认为开、会盖过基础开关，必须一起关
+file_logging/enable_file_logging=false
+file_logging/enable_file_logging.pc=false
+
+[display]
+
+; 3 = 全屏（无边框全屏，切窗口/截图都友好）
+window/size/mode=3
+; 0 = 关闭垂直同步：瞄准训练优先输入延迟低；帧率上限由上面 max_fps=240 兜住
+window/vsync/vsync_mode=0
+
+[rendering]
+
+; 4x 多重采样抗锯齿：边缘干净不发虚，独显上开销极小
+anti_aliasing/quality/msaa_3d=2
+; 关闭着色器/管线缓存文件：同上，不往系统 AppData 写东西。
+; 代价=每次启动重新编译着色器，本游戏材质极少、感知不到。
+shader_compiler/shader_cache/enabled=false
+rendering_device/pipeline_cache/enable=false

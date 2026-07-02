@@ -1,0 +1,20 @@
+# 引擎二进制不进仓库（用 setup_engine.bat 一键下载，或从 Releases 拿懒人包）
+engine/
+
+# 玩家个人数据（灵敏度 / 准星 / 最高分）
+save/
+
+# Godot 运行时缓存
+game/.godot/
+
+# 存档临时/损坏残片
+*.tmp
+*.corrupt
+
+# 开发自验收截图（自动测试产物，README 用图在 docs/screenshots/）
+m0_*.png
+m1_*.png
+m2_*.png
+
+# 打包产物
+*.zip
