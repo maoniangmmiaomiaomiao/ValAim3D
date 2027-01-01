@@ -29,7 +29,7 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p game/build
-          /opt/godot/Godot_v4.7-stable_linux.x86_64 --headless --path game --export-release "Android" build/ValAim3D-Android.apk
+          GODOT_ANDROID_KEYSTORE_RELEASE="$PWD/game/release.keystore" /opt/godot/Godot_v4.7-stable_linux.x86_64 --headless --path game --export-release "Android" build/ValAim3D-Android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ValAim3D-Android-apk
