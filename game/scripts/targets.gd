@@ -56,7 +56,7 @@ const WorldScript := preload("res://scripts/world.gd")
 const MODE_ORDER: Array[String] = ["gridshot", "sixshot", "tracking", "strafes", "flick", "smallflicks", "precision", "switch"]
 const MODES := {
 	"gridshot": {
-		"name": "定点爆头", "sub": "Gridshot · 3 常驻靶", "type": "click", "spawn": "scatter",
+		"name": "定点爆头", "sub": "3 常驻靶 · 手速准度", "type": "click", "spawn": "scatter",
 		"count": 3, "radius": 0.45, "round": 60.0,
 		"thresholds": [16000, 12000, 8000, 4000],
 	},
@@ -68,38 +68,38 @@ const MODES := {
 		"thresholds": [15000, 11250, 7500, 3750],
 	},
 	"tracking": {
-		"name": "追踪", "sub": "Tracking · 准星贴住移动球", "type": "track", "spawn": "center",
+		"name": "追踪", "sub": "贴住游走球 · 拼在靶时间", "type": "track", "spawn": "center",
 		"count": 1, "radius": 0.5, "round": 60.0, "speed": 3.0,
 		"thresholds": [4250, 3500, 2500, 1500],
 	},
 	"strafes": {
 		# 收进"小靶级别"（1.9°，移动靶留一点余量）——对齐特训科目真实靶感
-		"name": "爆头横移", "sub": "Strafing · 爆头线上的移动头", "type": "click", "spawn": "strafe",
+		"name": "爆头横移", "sub": "爆头线随机变向移动靶", "type": "click", "spawn": "strafe",
 		"count": 2, "radius": 0.19, "round": 60.0,
 		"thresholds": [4400, 3300, 2200, 1100],
 	},
 	"flick": {
-		"name": "甩枪", "sub": "Flick · 单靶大跨度", "type": "click", "spawn": "far",
+		"name": "甩枪", "sub": "单靶大跨度甩枪", "type": "click", "spawn": "far",
 		"count": 1, "radius": 0.4, "round": 60.0, "min_jump": 3.0,
 		"thresholds": [9000, 6750, 4500, 2250],
 	},
 	"smallflicks": {
 		# 收进"小靶级别"（1.8°）——微甩科目原版就是小点靶
-		"name": "微甩微调", "sub": "Small Flicks · 准星附近快速修正", "type": "click", "spawn": "near",
+		"name": "微甩微调", "sub": "准星附近小幅微调", "type": "click", "spawn": "near",
 		"count": 1, "radius": 0.18, "round": 60.0,
 		"thresholds": [9000, 6750, 4500, 2250],
 	},
 	"precision": {
 		# 靶径对齐 Kovaak「1w6t extra small」微靶级（16cm 球，=标准球的 53%，
 		# 同一张 square_1wall 地图上的原版数据，无距离假设）→ 本墙 11.5m = 半径 0.09
-		"name": "小靶精准", "sub": "Microshot · 3 常驻微靶", "type": "click", "spawn": "scatter",
+		"name": "小靶精准", "sub": "3 常驻微靶 · 极限精度", "type": "click", "spawn": "scatter",
 		"count": 3, "radius": 0.09, "round": 60.0,
 		"thresholds": [8000, 6000, 4000, 2000],
 	},
 	"switch": {
 		# 收进"小靶级别"（2.0°，切换科目稍大便于读金色）——原版 1wall 2targets
 		# switch 的靶(36cm 宽窄药丸)也在同一角度级别
-		"name": "双靶切换", "sub": "Switch · 只打金色靶", "type": "click", "spawn": "scatter",
+		"name": "双靶切换", "sub": "双球只打金色 · 打错计脱靶", "type": "click", "spawn": "scatter",
 		"count": 2, "radius": 0.20, "round": 60.0, "switch_active": true,
 		"thresholds": [6400, 4800, 3200, 1600],
 	},

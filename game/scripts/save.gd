@@ -12,7 +12,8 @@ extends RefCounted
 # =============================================================================
 
 const SETTINGS_DEFAULTS := {
-	"sens": 0.15,          # 默认瓦洛兰特灵敏度（在游戏「设置」里改成你自己的）
+	"sens": 0.15,
+	"touch_sens": 1.0,          # 默认瓦洛兰特灵敏度（在游戏「设置」里改成你自己的）
 	"dpi": 1600,           # 只用于显示 cm/360，不影响手感
 	"ch_color": "40ffd9",  # 准星颜色（十六进制）
 	"ch_len": 7.0,
@@ -25,7 +26,7 @@ static var test_mode := false   # 自动测试时 true → 用独立存档文件
 
 static func _dir() -> String:
 	# <AimTrainer3D>/save/
-	return ProjectSettings.globalize_path("res://").rstrip("/").get_base_dir().path_join("save")
+	return "user://save"
 
 static func _path() -> String:
 	return _dir().path_join("data_test.cfg" if test_mode else "data.cfg")

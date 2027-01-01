@@ -17,11 +17,18 @@ var valo_sens := 0.15       # 默认灵敏度（设置界面可改，存档接�
 var look_enabled := false   # 只有 PLAYING 状态为 true（由 main._apply_state 控制）
 var yaw := 0.0              # 弧度
 var pitch := 0.0
+var touch_sens := 1.0       # 触控灵敏度倍率
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not look_enabled:
 		return
-	if event is InputEventMouseMotion:
+	if event is InputEventScreenDrag:
+		var k := deg_to_rad(0.18 * valo_sens * touch_sens)
+		yaw -= event.relative.x * k
+		pitch = clampf(pitch - event.relative.y * k,
+			deg_to_rad(-PITCH_LIMIT_DEG), deg_to_rad(PITCH_LIMIT_DEG))
+		rotation = Vector3(pitch, yaw, 0.0)
+	elif event is InputEventMouseMotion:
 		var k := deg_to_rad(VALO_YAW_DEG_PER_COUNT * valo_sens)
 		yaw -= event.relative.x * k
 		pitch = clampf(pitch - event.relative.y * k,

@@ -77,6 +77,11 @@ var cm360_label: Label
 var preview_crosshair: Control
 var dot_check: CheckBox
 var _swatch_buttons: Array[Button] = []
+var mobile_fire: Button
+var mobile_pause: Button
+
+func _is_touch() -> bool:
+	return OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 
 # --- 自动测试（--autotest）---
 var _autotest := false
@@ -87,7 +92,7 @@ var _at_checks := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	DisplayServer.window_set_title("AimTrainer3D")
+	DisplayServer.window_set_title("瞄准特训 3D")
 	_set_window_icon()
 	var args := OS.get_cmdline_user_args()
 	_autotest = "--autotest" in args
@@ -163,6 +168,7 @@ func _apply_settings() -> void:
 		preview_crosshair.refresh()
 	_update_cm360()
 
+	cam.touch_sens = float(settings.get("touch_sens", 1.0))
 func _update_cm360() -> void:
 	if cm360_label == null:
 		return
@@ -192,9 +198,13 @@ func _apply_state(s: GameState) -> void:
 	pause_root.visible = s == GameState.PAUSED
 	results_root.visible = s == GameState.RESULTS
 	crosshair.visible = s == GameState.PLAYING
+	if mobile_fire != null:
+		mobile_fire.visible = s == GameState.PLAYING
+	if mobile_pause != null:
+		mobile_pause.visible = s == GameState.PLAYING
 	get_tree().paused = s == GameState.PAUSED
 	cam.look_enabled = s == GameState.PLAYING
-	if s == GameState.PLAYING:
+	if s == GameState.PLAYING and not _is_touch():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -285,6 +295,9 @@ func _unhandled_input(event: InputEvent) -> void:
 						pass
 			KEY_P:
 				diag_on = not diag_on
+	elif event is InputEventScreenTouch and event.pressed:
+		if state == GameState.PLAYING and event.position.x < get_viewport().get_visible_rect().size.x - 200:
+			targets.try_shoot(cam)
 	elif event is InputEventMouseButton and event.pressed \
 			and event.button_index == MOUSE_BUTTON_LEFT:
 		if state == GameState.PLAYING:
@@ -356,6 +369,37 @@ func _build_ui() -> void:
 	_build_pause(ui)
 	_build_results(ui)
 
+	# ---- 移动端触控按键（仅触屏设备显示）----
+	if _is_touch():
+		var mb := Control.new()
+		mb.set_anchors_preset(Control.PRESET_FULL_RECT)
+		mb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui.add_child(mb)
+		mobile_pause = Button.new()
+		mobile_pause.text = "暂停"
+		mobile_pause.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		mobile_pause.offset_left = -130
+		mobile_pause.offset_top = 60
+		mobile_pause.offset_right = -18
+		mobile_pause.offset_bottom = 112
+		mobile_pause.add_theme_font_size_override("font_size", 20)
+		mobile_pause.pressed.connect(func():
+			if state == GameState.PLAYING:
+				_apply_state(GameState.PAUSED))
+		mb.add_child(mobile_pause)
+		mobile_fire = Button.new()
+		mobile_fire.text = "开火"
+		mobile_fire.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		mobile_fire.offset_left = -190
+		mobile_fire.offset_top = -180
+		mobile_fire.offset_right = -26
+		mobile_fire.offset_bottom = -26
+		mobile_fire.add_theme_font_size_override("font_size", 30)
+		mobile_fire.button_down.connect(func():
+			if state == GameState.PLAYING:
+				targets.try_shoot(cam))
+		mb.add_child(mobile_fire)
+
 	# ---- 诊断角标（默认关，P 开关）----
 	var diag_layer := CanvasLayer.new()
 	diag_layer.layer = 100
@@ -383,7 +427,7 @@ func _build_menu(ui: CanvasLayer) -> void:
 	center.add_child(box)
 
 	var title := Label.new()
-	title.text = "AIM TRAINER 3D"
+	title.text = "瞄准特训 3D"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 56)
 	title.add_theme_color_override("font_color", Color(0.95, 0.97, 1.0))
@@ -393,6 +437,7 @@ func _build_menu(ui: CanvasLayer) -> void:
 	subtitle.text = "瓦洛兰特风 · 3D 瞄准训练 · 60 秒一局"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 18)
+	title.add_theme_font_size_override("font_size", 46)
 	subtitle.add_theme_color_override("font_color", Color(0.62, 0.68, 0.78))
 	box.add_child(subtitle)
 	box.add_child(_mk_spacer(12))
@@ -479,6 +524,8 @@ func _build_settings(ui: CanvasLayer) -> void:
 	dpi_edit.focus_exited.connect(_persist)
 	sens_row.add_child(dpi_edit)
 
+	if _is_touch():
+		box.add_child(_mk_slider_row("触控灵敏度", 0.2, 4.0, "touch_sens"))
 	cm360_label = Label.new()
 	cm360_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cm360_label.add_theme_font_size_override("font_size", 15)

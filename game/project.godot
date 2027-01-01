@@ -7,7 +7,7 @@ config_version=5
 config/name="AimTrainer3D"
 run/main_scene="res://scenes/main.tscn"
 run/max_fps=240
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "Mobile")
 ; 关闭启动闪屏图（Godot 标志），只留深色底，起动干净利落
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.06, 0.07, 0.09, 1)
@@ -22,15 +22,23 @@ file_logging/enable_file_logging.pc=false
 [display]
 
 ; 3 = 全屏（无边框全屏，切窗口/截图都友好）
-window/size/mode=3
+window/size/mode=2
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/handheld/orientation=4
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 ; 0 = 关闭垂直同步：瞄准训练优先输入延迟低；帧率上限由上面 max_fps=240 兜住
 window/vsync/vsync_mode=0
 
 [rendering]
 
 ; 4x 多重采样抗锯齿：边缘干净不发虚，独显上开销极小
-anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_3d=1
 ; 关闭着色器/管线缓存文件：同上，不往系统 AppData 写东西。
 ; 代价=每次启动重新编译着色器，本游戏材质极少、感知不到。
 shader_compiler/shader_cache/enabled=false
 rendering_device/pipeline_cache/enable=false
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
